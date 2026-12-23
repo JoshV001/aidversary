@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidversary-lockup-dark.svg" />
-    <img src="docs/brand/aidversary-lockup-light.svg" alt="AIdversary" width="330" height="96" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidversary-readme-lockup-dark.svg" />
+    <img src="docs/brand/aidversary-readme-lockup-light.svg" alt="AIdversary" width="330" height="96" />
   </picture>
 </div>
 
