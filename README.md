@@ -1,8 +1,6 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidversary-readme-lockup-dark.svg" />
-    <img src="docs/brand/aidversary-readme-lockup-light.svg" alt="AIdversary" width="330" height="96" />
-  </picture>
+  <img src="docs/brand/aidversary-readme-lockup-light.svg#gh-light-mode-only" alt="AIdversary" width="330" height="96" />
+  <img src="docs/brand/aidversary-readme-lockup-dark.svg#gh-dark-mode-only" alt="AIdversary" width="330" height="96" />
 </div>
 
 <p align="center"><strong>Local-first platform for authorized adversary-emulation and security exercises</strong></p>
