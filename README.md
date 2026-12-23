@@ -1,6 +1,23 @@
-# AIdversary
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidversary-lockup-dark.svg" />
+    <img src="docs/brand/aidversary-lockup-light.svg" alt="AIdversary" width="420" height="88" />
+  </picture>
+</p>
 
-Adversary-emulation and security exercise platform: missions, lab range, consoles, and GRC-oriented findings mapping.
+<p align="center"><strong>Local-first platform for authorized adversary-emulation and security exercises</strong></p>
+
+AIdversary is a lab control plane you run on your own machine. Operators open a scoped mission, send governed agents against lab targets, review findings that a separate validator has checked, and map the evidence onto control frameworks from one console.
+
+The product covers the exercise loop rather than a single scanner pass: mission authoring, an optional lab range, live agent activity, findings, org governance, and an append-only audit trail. Local models can run through Ollama. Hosted providers stay unused until you add keys. Secrets stay in your environment files and the console, not in this repository.
+
+## What you can do
+
+- Author missions with targets, impact caps, and distinct red and validator models
+- Follow a live agent map, findings hub, and mission control view
+- Govern model profiles, write-only provider keys, and a global kill switch
+- Export GRC coverage, including NIST CSF 2.0, from mission evidence
+- Start optional lab targets (Juice Shop, DVWA, and directory LDAP) with Compose profiles
 
 ## Download
 
