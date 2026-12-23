@@ -1,9 +1,9 @@
-<p align="center">
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidversary-lockup-dark.svg" />
-    <img src="docs/brand/aidversary-lockup-light.svg" alt="AIdversary" width="420" height="88" />
+    <img src="docs/brand/aidversary-lockup-light.svg" alt="AIdversary" width="330" height="96" />
   </picture>
-</p>
+</div>
 
 <p align="center"><strong>Local-first platform for authorized adversary-emulation and security exercises</strong></p>
 
