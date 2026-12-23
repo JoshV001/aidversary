@@ -1,0 +1,14 @@
+# Local workstation OpenShell gateway (plaintext loopback).
+# Start with infra/openshell/start-local-gateway.sh so OPENSHELL_LOCAL_TLS_DIR
+# is set — without it, status/whoami succeed but sandbox create fails with
+# "docker sandboxes require launch-scoped gateway authentication".
+
+[openshell]
+version = 2
+
+[openshell.gateway.auth]
+allow_unauthenticated_users = true
+
+[openshell.drivers.docker]
+socket_path = "/var/run/docker.sock"
+image_pull_policy = "if_not_present"

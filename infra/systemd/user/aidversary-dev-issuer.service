@@ -1,0 +1,12 @@
+[Unit]
+Description=AIdversary local dev OIDC issuer
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/aidversary/ops.env
+ExecStart=/bin/bash -lc 'cd "${AIDVERSARY_REPO_ROOT:?set AIDVERSARY_REPO_ROOT in ~/.config/aidversary/ops.env}" && PORT="${AIDVERSARY_DEV_ISSUER_PORT:-8090}" exec node infra/dev-issuer/server.mjs'
+Restart=unless-stopped
+
+[Install]
+WantedBy=default.target

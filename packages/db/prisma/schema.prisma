@@ -1,0 +1,293 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id           String                  @id @db.Uuid
+  name         String
+  airGap       Boolean                 @default(false)
+  /// Optional org config JSON. Recognized keys: localModelDirs (string[]).
+  settings     Json                    @default("{}")
+  createdAt    DateTime                @default(now())
+  members      Member[]
+  roles        RoleAssignment[]
+  missions     Mission[]
+  providerKeys ProviderKey[]
+  profiles     OrgModelProfile[]
+  audits       AuditEvent[]
+  approvals    RemediateApproval[]
+  attachments  MissionAttachment[]
+  mappings     FindingControlMapping[]
+}
+
+model Member {
+  id          String   @id @db.Uuid
+  orgId       String   @db.Uuid
+  userId      String
+  email       String?
+  displayName String?
+  createdAt   DateTime @default(now())
+  org         Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, userId])
+  @@index([userId])
+}
+
+model Mission {
+  id              String                  @id @db.Uuid
+  schemaVersion   String
+  orgId           String                  @db.Uuid
+  name            String
+  description     String?
+  status          String
+  impactTierMax   String
+  scope           Json
+  modelProfiles   Json
+  budgets         Json
+  compiledPolicy  Json?
+  createdBy       String
+  authorizedBy    String?
+  authorizedAt    DateTime?
+  windowStart     DateTime?
+  windowEnd       DateTime?
+  killSwitchArmed Boolean                 @default(true)
+  archivedAt      DateTime?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  org             Org                     @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  roles           RoleAssignment[]
+  findings        Finding[]
+  chains          ExploitChain[]
+  retests         RetestResult[]
+  controls        ControlImpactRecord[]
+  audits          AuditEvent[]
+  approvals       RemediateApproval[]
+  attachments     MissionAttachment[]
+  mappings        FindingControlMapping[]
+
+  @@index([orgId, createdAt])
+  @@index([orgId, status])
+  @@index([orgId, archivedAt, createdAt, id])
+}
+
+model MissionAttachment {
+  id          String   @id @db.Uuid
+  orgId       String   @db.Uuid
+  missionId   String?  @db.Uuid
+  kind        String
+  title       String
+  filename    String
+  contentType String
+  contentText String
+  contentHash String
+  byteLength  Int
+  createdBy   String
+  createdAt   DateTime @default(now())
+  org         Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  mission     Mission? @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, kind, createdAt])
+  @@index([missionId, createdAt])
+}
+
+model RoleAssignment {
+  id        String   @id @db.Uuid
+  orgId     String   @db.Uuid
+  userId    String
+  role      String
+  missionId String?  @db.Uuid
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  mission   Mission? @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, userId])
+  @@index([missionId])
+}
+
+model ProviderKey {
+  id         String   @id @db.Uuid
+  orgId      String   @db.Uuid
+  providerId String
+  name       String
+  ciphertext String
+  createdBy  String
+  createdAt  DateTime @default(now())
+  org        Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId])
+}
+
+model OrgModelProfile {
+  orgId      String @db.Uuid
+  name       String
+  providerId String
+  model      String
+  params     Json?
+  org        Org    @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@id([orgId, name])
+}
+
+model Finding {
+  id                 String                  @id @db.Uuid
+  missionId          String                  @db.Uuid
+  status             String
+  title              String
+  summary            String
+  severity           String
+  assetRefs          Json
+  cweIds             String[]
+  attackTechniques   String[]
+  exploitChainId     String?                 @db.Uuid
+  createdByAgentId   String?                 @db.Uuid
+  validatedByAgentId String?                 @db.Uuid
+  closedRetestId     String?                 @db.Uuid
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+  mission            Mission                 @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  chains             ExploitChain[]
+  retests            RetestResult[]
+  controls           ControlImpactRecord[]
+  mappings           FindingControlMapping[]
+
+  @@index([missionId, createdAt])
+}
+
+model ExploitChain {
+  id            String                @id @db.Uuid
+  missionId     String                @db.Uuid
+  findingId     String?               @db.Uuid
+  schemaVersion String
+  title         String
+  preconditions String[]
+  steps         Json
+  sink          Json
+  impactSummary String
+  proof         Json
+  contentHash   String
+  createdAt     DateTime              @default(now())
+  mission       Mission               @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  finding       Finding?              @relation(fields: [findingId], references: [id], onDelete: SetNull)
+  retests       RetestResult[]
+  controls      ControlImpactRecord[]
+
+  @@index([missionId])
+}
+
+model RetestResult {
+  id                String       @id @db.Uuid
+  missionId         String       @db.Uuid
+  exploitChainId    String       @db.Uuid
+  findingId         String       @db.Uuid
+  outcome           String
+  replayedStepCount Int
+  blockedAtOrdinal  Int?
+  errorMessage      String?
+  proof             Json
+  ranByAgentId      String       @db.Uuid
+  createdAt         DateTime     @default(now())
+  mission           Mission      @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  chain             ExploitChain @relation(fields: [exploitChainId], references: [id], onDelete: Cascade)
+  finding           Finding      @relation(fields: [findingId], references: [id], onDelete: Cascade)
+
+  @@index([missionId, createdAt])
+}
+
+model ControlImpactRecord {
+  id             String        @id @db.Uuid
+  missionId      String        @db.Uuid
+  findingId      String        @db.Uuid
+  exploitChainId String?       @db.Uuid
+  framework      String
+  controlIds     String[]
+  status         String
+  evidenceHashes String[]
+  retestResultId String?       @db.Uuid
+  notes          String?
+  updatedAt      DateTime      @updatedAt
+  mission        Mission       @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  finding        Finding       @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  chain          ExploitChain? @relation(fields: [exploitChainId], references: [id], onDelete: SetNull)
+
+  @@index([missionId])
+}
+
+/// Framework control mapped to a finding. source: auto (resolved from rule/pack/CWE/ATT&CK crosswalk) | manual.
+/// state: active | suppressed (a reviewer removed an auto mapping; re-resolution keeps it suppressed).
+model FindingControlMapping {
+  id        String   @id @db.Uuid
+  orgId     String   @db.Uuid
+  missionId String   @db.Uuid
+  findingId String   @db.Uuid
+  framework String
+  controlId String
+  source    String
+  state     String   @default("active")
+  basis     String[]
+  note      String?
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  org       Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  mission   Mission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  finding   Finding  @relation(fields: [findingId], references: [id], onDelete: Cascade)
+
+  @@unique([findingId, framework, controlId])
+  @@index([missionId, framework, controlId])
+  @@index([orgId, framework, controlId])
+}
+
+model AuditEvent {
+  id           String   @id @db.Uuid
+  orgId        String   @db.Uuid
+  missionId    String?  @db.Uuid
+  actorType    String
+  actorId      String
+  action       String
+  resourceType String
+  resourceId   String?
+  payload      Json
+  createdAt    DateTime @default(now())
+  org          Org      @relation(fields: [orgId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  mission      Mission? @relation(fields: [missionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([orgId, createdAt])
+  @@index([missionId, createdAt])
+}
+
+model RemediateApproval {
+  id        String   @id @db.Uuid
+  orgId     String   @db.Uuid
+  missionId String   @db.Uuid
+  userId    String
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  mission   Mission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@unique([missionId, userId])
+}
+
+/// First-launch bootstrap state. The plaintext key is never stored.
+model LocalAuthInstall {
+  id                     String    @id
+  bootstrapKeyHash       String?
+  bootstrapKeyCiphertext String?
+  initializedAt          DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+}
+
+model LocalOperator {
+  id           String   @id @db.Uuid
+  username     String   @unique
+  passwordHash String
+  userId       String   @db.Uuid
+  orgId        String   @db.Uuid
+  displayName  String?
+  createdAt    DateTime @default(now())
+}

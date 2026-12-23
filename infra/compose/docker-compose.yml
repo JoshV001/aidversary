@@ -1,0 +1,252 @@
+name: aidversary
+
+x-aidversary-restart: &aidversary-restart
+  restart: unless-stopped
+
+services:
+  postgres:
+    <<: *aidversary-restart
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aidversary
+      POSTGRES_PASSWORD: aidversary
+      POSTGRES_DB: aidversary
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${AIDVERSARY_HOST_PORT_PG:-54329}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aidversary -d aidversary"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  minio:
+    <<: *aidversary-restart
+    image: bitnamilegacy/minio:2024.12.18
+    environment:
+      MINIO_ROOT_USER: aidversary
+      MINIO_ROOT_PASSWORD: aidversary-local-dev
+    volumes:
+      - minio:/bitnami/minio/data
+    networks: [internal]
+
+  api:
+    <<: *aidversary-restart
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://aidversary:aidversary@postgres:5432/aidversary?schema=public
+      SECRETS_KEY: ${SECRETS_KEY:?run scripts/setup-local-env.sh to create .env}
+      # Issuer stays 127.0.0.1 to match lab-token/console JWTs. JWKS must be reachable
+      # from inside the container — do not reuse host-side OIDC_JWKS_URI from .env.example
+      # (127.0.0.1:8090 is the API container itself). Override via OIDC_JWKS_URI_DOCKER only.
+      OIDC_ISSUER: ${OIDC_ISSUER:-http://127.0.0.1:8090}
+      OIDC_JWKS_URI: ${OIDC_JWKS_URI_DOCKER:-http://host.docker.internal:8090/jwks}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-aidversary-api}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-aidversary-console}
+      SERVICE_JWT_SECRET: ${SERVICE_JWT_SECRET:?run scripts/setup-local-env.sh to create .env}
+      SERVICE_JWT_ISSUER: aidversary-internal
+      SERVICE_JWT_AUDIENCE: aidversary-api-internal
+      CONSOLE_ORIGIN: http://127.0.0.1:8080
+      AUTH_MODE: ${AUTH_MODE:-local}
+      ORCHESTRATOR_URL: http://orchestrator:8092
+      PROXY_URL: http://credential-proxy:8081
+      OLLAMA_URL: http://host.docker.internal:11434
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-}
+      AIDVERSARY_PROVIDER_CATALOG_FILE: ${AIDVERSARY_PROVIDER_CATALOG_FILE:-}
+      AIDVERSARY_PROVIDER_CATALOG_JSON: ${AIDVERSARY_PROVIDER_CATALOG_JSON:-}
+      AIDVERSARY_CLAUDE_CODE_BIN: ${AIDVERSARY_CLAUDE_CODE_BIN:-}
+      CURSOR_API_KEY: ${CURSOR_API_KEY:-}
+      OPENAI_COMPATIBLE_KEY: ${OPENAI_COMPATIBLE_KEY:-}
+      OPENAI_COMPATIBLE_BASE: ${OPENAI_COMPATIBLE_BASE:-}
+      AZURE_OPENAI_BASE: ${AZURE_OPENAI_BASE:-}
+      MISTRAL_KEY: ${MISTRAL_KEY:-}
+      GROQ_KEY: ${GROQ_KEY:-}
+      XAI_KEY: ${XAI_KEY:-}
+      OPENROUTER_KEY: ${OPENROUTER_KEY:-}
+      AWS_BEDROCK_KEY: ${AWS_BEDROCK_KEY:-}
+      VERTEX_KEY: ${VERTEX_KEY:-}
+      VERTEX_PROJECT: ${VERTEX_PROJECT:-}
+      VERTEX_LOCATION: ${VERTEX_LOCATION:-}
+      AWS_REGION: ${AWS_REGION:-}
+      AZURE_OPENAI_KEY: ${AZURE_OPENAI_KEY:-}
+      OPENSHELL_GATEWAY_URL: http://host.docker.internal:17670
+      # Cloud/hosted deploys: set AIDVERSARY_LOCAL_MODEL_DIRS to mounted roots (no home-path hardcoding).
+      AIDVERSARY_LOCAL_MODEL_DIRS: /models
+      # Guardrails deny this project's own containers and networks as mission targets.
+      AIDVERSARY_PLATFORM_PROJECT: ${AIDVERSARY_PLATFORM_PROJECT:-${COMPOSE_PROJECT_NAME}}
+      SEED_DEV: "true"
+      PORT: "3000"
+    volumes:
+      # Lab mount of GGUF/HF inventory (read-only). Always override on cloud; local default is opt-in.
+      # Host path for GGUF inventory. Override on cloud; local default uses $HOME (no /var/lib sudo).
+      - "${AIDVERSARY_LOCAL_MODELS_HOST_PATH:-${HOME}/.local/share/aidversary/models}:/models:ro"
+    ports:
+      - "127.0.0.1:${AIDVERSARY_HOST_PORT_API:-3000}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks: [internal]
+
+  console:
+    <<: *aidversary-restart
+    build:
+      context: ../..
+      dockerfile: apps/console/Dockerfile
+    ports:
+      - "127.0.0.1:${AIDVERSARY_HOST_PORT_CONSOLE:-8080}:8080"
+    depends_on:
+      - api
+    networks: [internal]
+
+  redis:
+    <<: *aidversary-restart
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  # Observe default: Docker sandbox + HMAC worker tokens (compose cannot reach host SPIRE sockets).
+  # Prefer SPIFFE: host runner with OBSERVE_IDENTITY=prefer-spiffe after infra/spire/start-local.sh,
+  # or optional override infra/compose/docker-compose.prefer-spiffe.yml (HMAC fallback if SPIRE down).
+  # Optional OpenShell: infra/openshell/start-local-gateway.sh (not the compose runner).
+  orchestrator:
+    <<: *aidversary-restart
+    build:
+      context: ../..
+      dockerfile: apps/orchestrator/Dockerfile
+    container_name: aidversary-orchestrator
+    environment:
+      DATABASE_URL: postgresql://aidversary:aidversary@postgres:5432/aidversary?schema=public
+      REDIS_URL: redis://redis:6379
+      API_URL: http://api:3000
+      SERVICE_JWT_SECRET: ${SERVICE_JWT_SECRET:?run scripts/setup-local-env.sh to create .env}
+      WORKER_TOKEN_SECRET: ${WORKER_TOKEN_SECRET:?run scripts/setup-local-env.sh to create .env}
+      WORKER_IMAGE: aidversary-worker:0.1.0
+      CALLBACK_CONTAINER: aidversary-orchestrator
+      OBSERVE_IDENTITY: hmac
+      OLLAMA_URL: http://host.docker.internal:11434
+      SECRETS_KEY: ${SECRETS_KEY:?run scripts/setup-local-env.sh to create .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-}
+      AIDVERSARY_PROVIDER_CATALOG_FILE: ${AIDVERSARY_PROVIDER_CATALOG_FILE:-}
+      AIDVERSARY_PROVIDER_CATALOG_JSON: ${AIDVERSARY_PROVIDER_CATALOG_JSON:-}
+      AIDVERSARY_CLAUDE_CODE_BIN: ${AIDVERSARY_CLAUDE_CODE_BIN:-}
+      CURSOR_API_KEY: ${CURSOR_API_KEY:-}
+      OPENAI_COMPATIBLE_KEY: ${OPENAI_COMPATIBLE_KEY:-}
+      OPENAI_COMPATIBLE_BASE: ${OPENAI_COMPATIBLE_BASE:-}
+      AZURE_OPENAI_BASE: ${AZURE_OPENAI_BASE:-}
+      MISTRAL_KEY: ${MISTRAL_KEY:-}
+      GROQ_KEY: ${GROQ_KEY:-}
+      XAI_KEY: ${XAI_KEY:-}
+      OPENROUTER_KEY: ${OPENROUTER_KEY:-}
+      AWS_BEDROCK_KEY: ${AWS_BEDROCK_KEY:-}
+      VERTEX_KEY: ${VERTEX_KEY:-}
+      VERTEX_PROJECT: ${VERTEX_PROJECT:-}
+      VERTEX_LOCATION: ${VERTEX_LOCATION:-}
+      AWS_REGION: ${AWS_REGION:-}
+      AZURE_OPENAI_KEY: ${AZURE_OPENAI_KEY:-}
+      AIDVERSARY_PLATFORM_PROJECT: ${AIDVERSARY_PLATFORM_PROJECT:-${COMPOSE_PROJECT_NAME}}
+      PORT: "8092"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks: [internal]
+
+  credential-proxy:
+    <<: *aidversary-restart
+    build:
+      context: ../..
+      dockerfile: apps/credential-proxy/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://aidversary:aidversary@postgres:5432/aidversary?schema=public
+      SECRETS_KEY: ${SECRETS_KEY:?run scripts/setup-local-env.sh to create .env}
+      PORT: "8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks: [internal]
+
+  juice-shop:
+    <<: *aidversary-restart
+    profiles: ["lab"]
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: juice-shop
+    networks: [lab]
+
+  dvwa:
+    <<: *aidversary-restart
+    profiles: ["lab"]
+    image: vulnerables/web-dvwa:latest
+    container_name: dvwa
+    networks: [lab]
+
+  directory:
+    <<: *aidversary-restart
+    profiles: ["identity"]
+    image: osixia/openldap:1.5.0
+    container_name: aidversary-directory
+    environment:
+      LDAP_ORGANISATION: AIdversary Lab
+      LDAP_DOMAIN: lab.aidversary.local
+      LDAP_ADMIN_PASSWORD: lab-directory-secret
+    networks: [lab]
+
+  worker-image:
+    profiles: ["lab"]
+    image: aidversary-worker:0.1.0
+    build:
+      context: ../sandbox
+    command: ["true"]
+    restart: "no"
+    networks: [lab]
+
+networks:
+  internal:
+    name: aidversary-internal
+  lab:
+    name: aidversary-lab
+    internal: true
+
+volumes:
+  pgdata:
+  minio:
+  redisdata:

@@ -1,0 +1,22 @@
+{
+  "name": "@aidversary/credential-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && vitest run",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@aidversary/db": "workspace:*",
+    "@aidversary/model-gateway": "workspace:*",
+    "@aidversary/shared": "workspace:*",
+    "@prisma/client": "5.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

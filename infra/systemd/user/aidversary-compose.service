@@ -1,0 +1,14 @@
+[Unit]
+Description=AIdversary Docker Compose stack
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-%h/.config/aidversary/ops.env
+ExecStart=/bin/bash -lc '"${AIDVERSARY_REPO_ROOT:?set AIDVERSARY_REPO_ROOT in ~/.config/aidversary/ops.env}"/scripts/aidversary-ops.sh up'
+ExecStop=/bin/bash -lc '"${AIDVERSARY_REPO_ROOT:?set AIDVERSARY_REPO_ROOT in ~/.config/aidversary/ops.env}"/scripts/aidversary-ops.sh down'
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "juice-shop",
+    "name": "OWASP Juice Shop",
+    "host": "juice-shop",
+    "aliases": [],
+    "ports": [3000],
+    "profile": "lab",
+    "kind": "web",
+    "probe": "http",
+    "url": "http://juice-shop:3000/",
+    "fixtureId": "juice-shop-root",
+    "groundTruth": true
+  },
+  {
+    "id": "dvwa",
+    "name": "DVWA",
+    "host": "dvwa",
+    "aliases": [],
+    "ports": [80],
+    "profile": "lab",
+    "kind": "web",
+    "probe": "http",
+    "url": "http://dvwa/",
+    "fixtureId": "dvwa-http",
+    "groundTruth": true
+  },
+  {
+    "id": "directory",
+    "name": "OpenLDAP lab directory",
+    "host": "aidversary-directory",
+    "aliases": ["directory"],
+    "ports": [389],
+    "profile": "identity",
+    "kind": "directory",
+    "probe": "dns",
+    "url": "ldap://aidversary-directory:389/",
+    "fixtureId": "directory-bind",
+    "groundTruth": true
+  }
+]

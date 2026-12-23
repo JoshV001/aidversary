@@ -1,0 +1,34 @@
+{
+  "routes": [
+    "/missions",
+    "/missions/new",
+    "/findings",
+    "/audit",
+    "/agents",
+    "/agent-map",
+    "/sandboxes",
+    "/lab",
+    "/grc",
+    "/findings?framework=owasp-top10-2021",
+    "/exports",
+    "/chains",
+    "/retests",
+    "/proofs",
+    "/org",
+    "/org/usage",
+    "/org/kill",
+    "/platform/gateway",
+    "/platform/eval",
+    "/platform/benchmark",
+    "/platform/detection",
+    "/deploy/compose",
+    "/governance/roe",
+    "/governance/dpa",
+    "/governance/vector"
+  ],
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "narrow", "width": 390, "height": 844 }
+  ],
+  "ignoreConsole": []
+}

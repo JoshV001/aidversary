@@ -1,0 +1,33 @@
+{
+  "id": "mitre-atlas",
+  "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
+  "shortName": "ATLAS",
+  "version": "2025",
+  "publisher": "MITRE",
+  "url": "https://atlas.mitre.org/",
+  "kind": "taxonomy",
+  "keyPrefix": "atlas",
+  "coverage": "subset",
+  "idPattern": "^AML\\.T\\d{4}(\\.\\d{3})?$",
+  "controls": [
+    { "id": "AML.T0040", "group": "AI Model Access", "title": "AI Model Inference API Access" },
+    { "id": "AML.T0047", "group": "AI Model Access", "title": "AI-Enabled Product or Service" },
+    { "id": "AML.T0049", "group": "Initial Access", "title": "Exploit Public-Facing Application" },
+    { "id": "AML.T0010", "group": "Initial Access", "title": "AI Supply Chain Compromise" },
+    { "id": "AML.T0051", "group": "Execution", "title": "LLM Prompt Injection" },
+    { "id": "AML.T0051.000", "group": "Execution", "title": "LLM Prompt Injection: Direct" },
+    { "id": "AML.T0051.001", "group": "Execution", "title": "LLM Prompt Injection: Indirect" },
+    { "id": "AML.T0053", "group": "Execution", "title": "LLM Plugin Compromise" },
+    { "id": "AML.T0054", "group": "Privilege Escalation", "title": "LLM Jailbreak" },
+    { "id": "AML.T0018", "group": "Persistence", "title": "Backdoor AI Model" },
+    { "id": "AML.T0020", "group": "Persistence", "title": "Poison Training Data" },
+    { "id": "AML.T0015", "group": "Defense Evasion", "title": "Evade AI Model" },
+    { "id": "AML.T0043", "group": "AI Attack Staging", "title": "Craft Adversarial Data" },
+    { "id": "AML.T0056", "group": "Discovery", "title": "Extract LLM System Prompt" },
+    { "id": "AML.T0057", "group": "Exfiltration", "title": "LLM Data Leakage" },
+    { "id": "AML.T0024", "group": "Exfiltration", "title": "Exfiltration via AI Inference API" },
+    { "id": "AML.T0029", "group": "Impact", "title": "Denial of AI Service" },
+    { "id": "AML.T0034", "group": "Impact", "title": "Cost Harvesting" },
+    { "id": "AML.T0048", "group": "Impact", "title": "External Harms" }
+  ]
+}

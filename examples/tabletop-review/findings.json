@@ -1,0 +1,76 @@
+[
+  {
+    "id": "TT-01",
+    "submittedBy": "submitter-lee",
+    "claim": "Both teams acknowledged the simulated notice.",
+    "evidence": [
+      {
+        "id": "E-01",
+        "observation": "The exercise log contains one acknowledgement, attributed to Team Cedar.",
+        "provenance": {
+          "source": "Synthetic facilitator log, entry 4",
+          "collectedBy": "observer-mika",
+          "capturedOn": "2026-01-15"
+        },
+        "details": {
+          "exercisePhase": "notification",
+          "note": { "format": "paper transcript", "api_key": "SYNTHETIC_API_KEY_DO_NOT_SHARE" },
+          "attachments": [{ "label": "line 4", "Authorization": "SYNTHETIC_AUTH_DO_NOT_SHARE" }]
+        }
+      },
+      {
+        "id": "E-02",
+        "observation": "The observer's notes list Team Birch but do not record an acknowledgement.",
+        "provenance": {
+          "source": "Synthetic observer notes, entry 2",
+          "collectedBy": "observer-mika",
+          "capturedOn": "2026-01-15"
+        }
+      }
+    ],
+    "review": {
+      "reviewer": "reviewer-sam",
+      "decision": "accept",
+      "reason": "The cited entry supports one acknowledgement; it does not establish that both teams responded.",
+      "evidenceIds": ["E-01"]
+    }
+  },
+  {
+    "id": "TT-02",
+    "submittedBy": "submitter-lee",
+    "claim": "The contact list was approved before the exercise.",
+    "evidence": [
+      {
+        "id": "E-03",
+        "observation": "The submitted copy of the contact list is marked Draft.",
+        "provenance": {
+          "source": "Synthetic contact-list worksheet, revision 1",
+          "collectedBy": "observer-mika",
+          "capturedOn": "2026-01-15"
+        }
+      }
+    ],
+    "review": {
+      "reviewer": "reviewer-sam",
+      "decision": "reject",
+      "reason": "The cited worksheet does not establish approval.",
+      "evidenceIds": ["E-03"]
+    }
+  },
+  {
+    "id": "TT-03",
+    "submittedBy": "submitter-ren",
+    "claim": "The backup facilitator confirmed attendance.",
+    "evidence": [
+      {
+        "id": "E-04",
+        "observation": "The roster lists the backup facilitator with a blank attendance field.",
+        "provenance": {
+          "source": "Synthetic exercise roster, row 6",
+          "collectedBy": "observer-mika",
+          "capturedOn": "2026-01-15"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "human-led-tabletop",
+  "exerciseId": "synthetic-handoff-tabletop",
+  "scope": [
+    { "id": "fictional-role-cards", "description": "Discuss responsibilities printed on fictional role cards." },
+    { "id": "mock-status-update", "description": "Draft a status update on paper using fictional information." }
+  ],
+  "exclusions": [
+    { "id": "production-systems", "description": "Do not access any systems or accounts." },
+    { "id": "real-notifications", "description": "Do not contact real stakeholders or send notifications." }
+  ],
+  "owner": { "id": "fixture-owner", "name": "Synthetic Facilitator" },
+  "approver": { "id": "fixture-approver", "name": "Synthetic Reviewer" },
+  "window": { "startsAt": "2030-05-02T14:00:00Z", "endsAt": "2030-05-02T16:00:00Z" },
+  "stopAuthority": {
+    "id": "fixture-observer",
+    "name": "Synthetic Observer",
+    "procedure": "Call 'stop tabletop' aloud; the facilitator immediately pauses the discussion."
+  },
+  "expiresAt": "2030-05-02T15:45:00Z",
+  "approval": { "state": "draft", "holds": [] }
+}

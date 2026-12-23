@@ -1,0 +1,48 @@
+{
+  "platform": {
+    "project": "aidversary",
+    "services": ["postgres", "minio", "api", "console", "redis", "orchestrator", "credential-proxy", "dev-issuer", "ollama", "spire-server", "spire-agent"],
+    "names": [
+      "{project}-worker-*",
+      "{project}-sbx-*",
+      "{project}-orchestrator",
+      "*-control-plane",
+      "host.docker.internal",
+      "gateway.docker.internal",
+      "localhost",
+      "*.localhost",
+      "metadata",
+      "metadata.google.internal",
+      "kubernetes",
+      "kubernetes.default*"
+    ],
+    "networks": ["{project}-internal", "host"],
+    "cidrs": [
+      "0.0.0.0/8",
+      "127.0.0.0/8",
+      "169.254.0.0/16",
+      "100.100.100.200/32",
+      "::/128",
+      "::1/128",
+      "fe80::/10",
+      "fd00:ec2::254/128"
+    ]
+  },
+  "start": {
+    "requireTimeWindow": true
+  },
+  "targets": {
+    "default": { "maxRequests": 10, "windowMs": 1000, "concurrency": 2 },
+    "overrides": [],
+    "maxWaitMs": 2000,
+    "leaseMs": 120000
+  },
+  "tools": {
+    "defaultTimeoutMs": 10000,
+    "maxTimeoutMs": 60000,
+    "timeoutMs": { "http.get": 10000, "http.request": 10000, "dns.resolve": 5000, "change.propose": 5000 }
+  },
+  "watchdog": {
+    "intervalMs": 5000
+  }
+}

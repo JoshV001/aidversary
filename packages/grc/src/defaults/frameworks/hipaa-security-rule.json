@@ -1,0 +1,21 @@
+{
+  "id": "hipaa-security-rule",
+  "name": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+  "shortName": "HIPAA",
+  "version": "2013",
+  "publisher": "U.S. HHS",
+  "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+  "kind": "control",
+  "coverage": "subset",
+  "controls": [
+    { "id": "164.308(a)(1)(ii)(A)", "group": "Administrative", "title": "Risk analysis" },
+    { "id": "164.308(a)(1)(ii)(B)", "group": "Administrative", "title": "Risk management" },
+    { "id": "164.308(a)(6)", "group": "Administrative", "title": "Security incident procedures" },
+    { "id": "164.308(a)(8)", "group": "Administrative", "title": "Evaluation" },
+    { "id": "164.312(a)(1)", "group": "Technical", "title": "Access control" },
+    { "id": "164.312(b)", "group": "Technical", "title": "Audit controls" },
+    { "id": "164.312(c)(1)", "group": "Technical", "title": "Integrity" },
+    { "id": "164.312(d)", "group": "Technical", "title": "Person or entity authentication" },
+    { "id": "164.312(e)(1)", "group": "Technical", "title": "Transmission security" }
+  ]
+}

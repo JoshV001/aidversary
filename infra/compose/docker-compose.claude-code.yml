@@ -1,0 +1,21 @@
+# Optional overlay: expose a host Claude Code CLI session to API and orchestrator.
+# Set AIDVERSARY_CLAUDE_CODE_HOST_BIN, AIDVERSARY_CLAUDE_CODE_HOST_HOME, and
+# AIDVERSARY_CLAUDE_CODE_HOST_CONFIG. Do not commit host-specific paths;
+# credentials stay in the mounted home and config file.
+services:
+  api:
+    environment:
+      AIDVERSARY_CLAUDE_CODE_BIN: /usr/local/bin/claude
+      HOME: /root
+    volumes:
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_BIN}:/usr/local/bin/claude:ro"
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_HOME}:/root/.claude"
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_CONFIG}:/root/.claude.json"
+  orchestrator:
+    environment:
+      AIDVERSARY_CLAUDE_CODE_BIN: /usr/local/bin/claude
+      HOME: /root
+    volumes:
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_BIN}:/usr/local/bin/claude:ro"
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_HOME}:/root/.claude"
+      - "${AIDVERSARY_CLAUDE_CODE_HOST_CONFIG}:/root/.claude.json"

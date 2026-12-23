@@ -1,0 +1,28 @@
+{
+  "name": "aidversary",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test --concurrency=1",
+    "typecheck": "turbo run typecheck",
+    "eval": "pnpm --filter @aidversary/eval test",
+    "test:support": "node --test \"test-support/*.test.mjs\"",
+    "test:tools": "node --test \"tools/*/*.test.mjs\" \"examples/*/*.test.mjs\"",
+    "test:stack": "node scripts/test-stack.mjs run -- pnpm test",
+    "verify": "pnpm typecheck && pnpm test:support && pnpm test:tools && pnpm test:stack && pnpm eval",
+    "verify:prove": "node scripts/test-stack.mjs guard -- pnpm verify",
+    "stack:up": "node scripts/test-stack.mjs up",
+    "stack:prune": "node scripts/test-stack.mjs prune",
+    "smoke:console": "node apps/console/e2e/console-smoke.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "stop-all": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON apps/orchestrator/src/stop-all.ts"
+  },
+  "devDependencies": {
+    "turbo": "2.5.4",
+    "typescript": "5.6.3"
+  }
+}

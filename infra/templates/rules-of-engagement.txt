@@ -1,0 +1,13 @@
+Rules of engagement attachment
+
+Parties:
+Window start:
+Window end:
+Assets in scope:
+Assets out of scope:
+Impact cap:
+Quiet hours:
+Approvers (two distinct leads for remediate):
+Kill contact:
+
+This attachment authorizes only the named lab assets during the window. It does not authorize a default route, a provider key in a worker, or an action outside the mission.

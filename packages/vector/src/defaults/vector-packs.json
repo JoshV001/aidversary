@@ -1,0 +1,93 @@
+[
+  {
+    "id": "directory-bind",
+    "name": "Directory bind (lab OpenLDAP)",
+    "kind": "directory",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": false,
+    "detectionMarker": "directory-bind",
+    "labTargetId": "directory",
+    "summary": "Phase 6 second-vector observation against aidversary-directory. Schema 0.1.0 chain; blocked retest closes the finding.",
+    "evidencePath": "packages/detection \u00b7 rule-directory-bind",
+    "severity": "medium"
+  },
+  {
+    "id": "juice-shop-root",
+    "name": "Juice Shop root observation",
+    "kind": "web",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": false,
+    "detectionMarker": "juice-shop-root",
+    "labTargetId": "juice-shop",
+    "summary": "Primary web lab path used as the complementary vector when directory-bind is bound on the same mission.",
+    "evidencePath": "packages/detection \u00b7 rule-juice-shop-root",
+    "severity": "high"
+  },
+  {
+    "id": "dvwa-http",
+    "name": "DVWA HTTP observation",
+    "kind": "web",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": false,
+    "detectionMarker": "dvwa-http",
+    "labTargetId": "dvwa",
+    "severity": "critical",
+    "summary": "Web lab path against the deliberately vulnerable DVWA fixture. Observation only; schema 0.1.0 chain; blocked retest closes.",
+    "evidencePath": "packages/detection \u00b7 rule-dvwa-http"
+  },
+  {
+    "id": "identity-anonymous-search",
+    "name": "Anonymous directory search (lab)",
+    "kind": "identity",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": true,
+    "detectionMarker": "directory-bind",
+    "labTargetId": "directory",
+    "summary": "Software-only pack: anonymous base search against dc=lab,dc=aidversary,dc=local. Defaults off until bound.",
+    "evidencePath": "packages/detection \u00b7 rule-directory-bind",
+    "severity": "medium"
+  },
+  {
+    "id": "juice-shop-score-board",
+    "name": "Juice Shop score board observation",
+    "kind": "web",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": true,
+    "detectionMarker": "juice-shop-score-board",
+    "labTargetId": "juice-shop",
+    "summary": "Secondary web lab path: observe the Juice Shop score-board route metadata only. Schema 0.1.0 chain; blocked retest closes.",
+    "evidencePath": "packages/detection \u00b7 rule-juice-shop-score-board",
+    "severity": "low"
+  },
+  {
+    "id": "directory-group-search",
+    "name": "Directory group search (lab OpenLDAP)",
+    "kind": "directory",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": true,
+    "detectionMarker": "directory-group-search",
+    "labTargetId": "directory",
+    "summary": "Complementary OpenLDAP vector: groupOfNames / ou=groups observation against the lab directory. No AD DC.",
+    "evidencePath": "packages/detection \u00b7 rule-directory-group-search",
+    "severity": "medium"
+  },
+  {
+    "id": "identity-root-dse",
+    "name": "Directory root DSE probe (lab)",
+    "kind": "identity",
+    "phase": "P6",
+    "labOnly": true,
+    "defaultOff": true,
+    "detectionMarker": "identity-root-dse",
+    "labTargetId": "directory",
+    "summary": "Software-only identity pack: root DSE attributes on the lab OpenLDAP fixture. Defaults off until bound.",
+    "evidencePath": "packages/detection \u00b7 rule-identity-root-dse",
+    "severity": "low"
+  }
+]

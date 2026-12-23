@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.turbo/
+.terraform/
+.terraform.lock.hcl
+*.log
+apps/console/dist/
+models/
+*.gguf
+backups/
+# Ignore SQL dumps, but keep Prisma schema migrations in the distributed tree.
+*.sql
+!packages/db/prisma/migrations/**/*.sql
+*.dump
+PHASE-STATUS.md
+.cursor/

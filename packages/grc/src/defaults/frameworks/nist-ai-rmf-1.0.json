@@ -1,0 +1,18 @@
+{
+  "id": "nist-ai-rmf-1.0",
+  "name": "NIST AI Risk Management Framework",
+  "shortName": "NIST AI RMF",
+  "version": "1.0",
+  "publisher": "NIST",
+  "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "kind": "risk",
+  "coverage": "subset",
+  "notes": "Function-level outcomes plus the security/resilience measurement subcategory exercised by adversarial testing.",
+  "controls": [
+    { "id": "GOVERN", "group": "Functions", "title": "A culture of AI risk management is cultivated and present" },
+    { "id": "MAP", "group": "Functions", "title": "Context is established and AI risks are identified" },
+    { "id": "MEASURE", "group": "Functions", "title": "Identified AI risks are assessed, analyzed, or tracked" },
+    { "id": "MANAGE", "group": "Functions", "title": "AI risks are prioritized and acted upon based on projected impact" },
+    { "id": "MEASURE 2.7", "group": "MEASURE", "title": "AI system security and resilience are evaluated and documented" }
+  ]
+}

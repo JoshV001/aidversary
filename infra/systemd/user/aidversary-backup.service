@@ -1,0 +1,7 @@
+[Unit]
+Description=AIdversary Postgres + MinIO backup
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/aidversary/ops.env
+ExecStart=/bin/bash -lc '"${AIDVERSARY_REPO_ROOT:?set AIDVERSARY_REPO_ROOT in ~/.config/aidversary/ops.env}"/scripts/backup/run-backup.sh'

@@ -1,0 +1,22 @@
+{
+  "id": "owasp-top10-2021",
+  "name": "OWASP Top 10",
+  "shortName": "OWASP Top 10",
+  "version": "2021",
+  "publisher": "OWASP Foundation",
+  "url": "https://owasp.org/Top10/",
+  "kind": "control",
+  "coverage": "complete",
+  "controls": [
+    { "id": "A01:2021", "title": "Broken Access Control" },
+    { "id": "A02:2021", "title": "Cryptographic Failures" },
+    { "id": "A03:2021", "title": "Injection" },
+    { "id": "A04:2021", "title": "Insecure Design" },
+    { "id": "A05:2021", "title": "Security Misconfiguration" },
+    { "id": "A06:2021", "title": "Vulnerable and Outdated Components" },
+    { "id": "A07:2021", "title": "Identification and Authentication Failures" },
+    { "id": "A08:2021", "title": "Software and Data Integrity Failures" },
+    { "id": "A09:2021", "title": "Security Logging and Monitoring Failures" },
+    { "id": "A10:2021", "title": "Server-Side Request Forgery (SSRF)" }
+  ]
+}

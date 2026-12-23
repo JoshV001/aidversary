@@ -1,0 +1,12 @@
+[Unit]
+Description=Ollama for AIdversary local models
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/aidversary/ops.env
+ExecStart=/bin/bash -lc 'OLLAMA_HOST="${AIDVERSARY_OLLAMA_LISTEN:-127.0.0.1:11434}" exec ollama serve'
+Restart=unless-stopped
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,17 @@
+# Optional override: prefer SPIFFE observe identity in lab.
+# Compose containers still cannot reach host SPIRE sockets unless you bind-mount them;
+# when SPIRE is unreachable the orchestrator falls back to HMAC automatically.
+#
+# Usage (after infra/spire/start-local.sh on the host):
+#   docker compose -f infra/compose/docker-compose.yml \
+#     -f infra/compose/docker-compose.prefer-spiffe.yml \
+#     --profile lab --profile identity up -d
+#
+# Preferred path for demos: run the orchestrator on the host with
+#   OBSERVE_IDENTITY=prefer-spiffe
+# so it can use /tmp/aidversary-spire sockets directly (see infra/spire/README.md).
+
+services:
+  orchestrator:
+    environment:
+      OBSERVE_IDENTITY: prefer-spiffe

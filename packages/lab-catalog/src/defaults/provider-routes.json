@@ -1,0 +1,15 @@
+{
+  "openai": { "host": "api.openai.com", "port": 443 },
+  "anthropic": { "host": "api.anthropic.com", "port": 443 },
+  "gemini": { "host": "generativelanguage.googleapis.com", "port": 443 },
+  "google": { "host": "generativelanguage.googleapis.com", "port": 443 },
+  "claude-code": { "host": "api.anthropic.com", "port": 443 },
+  "mistral": { "host": "api.mistral.ai", "port": 443 },
+  "groq": { "host": "api.groq.com", "port": 443 },
+  "xai": { "host": "api.x.ai", "port": 443 },
+  "openrouter": { "host": "openrouter.ai", "port": 443 },
+  "bedrock": { "host": "bedrock-runtime.us-east-1.amazonaws.com", "port": 443 },
+  "vertex": { "host": "us-central1-aiplatform.googleapis.com", "port": 443 },
+  "ollama": { "host": "ollama", "port": 11434 },
+  "local": { "host": "ollama", "port": 11434 }
+}

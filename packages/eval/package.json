@@ -1,0 +1,27 @@
+{
+  "name": "@aidversary/eval",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "model": "node dist/model-cli.js"
+  },
+  "dependencies": {
+    "@aidversary/agents": "workspace:*",
+    "@aidversary/grc": "workspace:*",
+    "@aidversary/model-gateway": "workspace:*",
+    "@aidversary/sandbox": "workspace:*",
+    "@aidversary/schema": "workspace:*",
+    "@aidversary/scope-dsl": "workspace:*",
+    "@aidversary/tool-broker": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

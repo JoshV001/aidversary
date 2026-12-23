@@ -1,0 +1,4 @@
+title = "AIdversary publish scan"
+[allowlist]
+paths = ['''\.env\.example$''','''/test/''','''\.test\.(ts|mjs|sh)$''']
+regexes = ['''sk-test''','''REPLACE_ME''','''lab-directory-secret''','''aidversary-local-dev''']

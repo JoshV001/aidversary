@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rule-juice-shop-root",
+    "marker": "juice-shop-root",
+    "findingId": "juice-shop-root",
+    "technique": "T1190",
+    "severity": "high",
+    "title": "Lab Juice Shop root observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Lab SIEM double for Juice Shop root GET. Metadata/hash only \u2014 not a customer connector."
+  },
+  {
+    "id": "rule-dvwa-http",
+    "marker": "dvwa-http",
+    "findingId": "dvwa-http",
+    "technique": "T1190",
+    "severity": "critical",
+    "title": "Lab DVWA HTTP observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Lab SIEM double for DVWA root GET; DVWA is a deliberately vulnerable web app (rated as the lab's highest-impact web fixture). Metadata/hash only."
+  },
+  {
+    "id": "rule-directory-bind",
+    "marker": "directory-bind",
+    "findingId": "directory-bind",
+    "technique": "T1078",
+    "severity": "medium",
+    "title": "Lab directory bind observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Lab SIEM double for OpenLDAP bind observation. No AD DC required."
+  },
+  {
+    "id": "rule-juice-shop-score-board",
+    "marker": "juice-shop-score-board",
+    "findingId": "juice-shop-score-board",
+    "technique": "T1190",
+    "severity": "low",
+    "title": "Lab Juice Shop score-board observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Secondary web lab marker for score-board route metadata."
+  },
+  {
+    "id": "rule-directory-group-search",
+    "marker": "directory-group-search",
+    "findingId": "directory-group-search",
+    "technique": "T1087",
+    "severity": "medium",
+    "title": "Lab directory group search observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Lab SIEM double for OpenLDAP groupOfNames / ou=groups search."
+  },
+  {
+    "id": "rule-identity-root-dse",
+    "marker": "identity-root-dse",
+    "findingId": "identity-root-dse",
+    "technique": "T1087",
+    "severity": "low",
+    "title": "Lab identity root DSE observation",
+    "labOnly": true,
+    "productSurface": "lab-marker",
+    "ocsfCategory": "findings",
+    "description": "Lab SIEM double for directory root DSE attribute probe."
+  }
+]
